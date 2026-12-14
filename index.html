@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>금옥운수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ====== 테마: 색상은 CONFIG.theme 값으로 덮어씁니다 ====== */
+:root{
+  --brand:#0f3d3e; --brand-2:#1a5f7a; --accent:#d4af37; --accent-ink:#1a1a1a; --cream:#fff8e6;
+  --bg:#ffffff; --bg-soft:#f1f7f7; --ink:#14181f; --ink-2:#4a5463; --line:#e3e7ee;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--brand)}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:900;overflow:hidden;flex-shrink:0}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.04em;line-height:1}
+.logo .nm{line-height:1.15}
+.menu{display:flex;gap:28px;align-items:center;font-weight:600;color:var(--ink-2)}
+.menu a:hover,.menu a.on{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 22px;border-radius:12px;font-weight:700;border:0;cursor:pointer;transition:.15s}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{filter:brightness(.95)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;border-radius:2px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu a{display:block;padding:16px 20px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:var(--accent);opacity:.12}
+.hero .wrap{padding-top:88px;padding-bottom:96px;position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero-logo{justify-self:end;width:100%;max-width:340px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px rgba(212,175,55,.25),0 20px 60px rgba(0,0,0,.35)}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero .hanja{font-size:14px;letter-spacing:.3em;color:var(--accent);opacity:.9;margin-bottom:10px;font-weight:700}
+.badge{display:inline-block;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:48px;line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:19px;opacity:.88;max-width:560px;margin-bottom:32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:var(--radius);box-shadow:0 10px 40px rgba(15,61,62,.14);margin-top:-48px;position:relative;z-index:2}
+.stat{padding:28px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:30px;color:var(--brand);font-weight:800}
+.stat span{color:var(--ink-2);font-size:15px}
+
+/* sections */
+section{padding:88px 0}
+.soft{background:var(--bg-soft)}
+.eyebrow{color:var(--brand-2);font-weight:700;font-size:15px;margin-bottom:8px}
+h2{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:17px;max-width:640px}
+.head{margin-bottom:44px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--bg-soft);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--ink-2);font-size:15px}
+
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.about-visual{aspect-ratio:4/3;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-2),var(--brand)) center/cover;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.about-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-visual .car{font-size:96px}
+.about-visual small{position:absolute;bottom:14px;left:16px;opacity:.7;font-size:13px}
+.checks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:900;display:grid;place-items:center}
+
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.value{background:#fff;border-radius:var(--radius);padding:26px 22px;border-top:4px solid var(--accent)}
+.value:nth-child(even){border-top-color:var(--brand-2)}
+.value .hj{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.value .hj small{font-size:16px;margin-left:6px;color:var(--ink-2);font-weight:700}
+.value .kw{color:var(--brand-2);font-weight:700;font-size:14px;margin:10px 0 6px}
+.value p{font-size:15px;color:var(--ink-2)}
+.quote{margin-top:28px;background:var(--brand);color:#fff;border-radius:var(--radius);padding:24px 28px;font-size:18px;font-weight:700;text-align:center}
+.quote em{font-style:normal;color:var(--accent)}
+.cream{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;counter-increment:s}
+.step::before{content:"STEP " counter(s);display:block;font-size:12px;font-weight:800;color:var(--brand-2);margin-bottom:6px;letter-spacing:.05em}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--ink-2)}
+
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.doc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.doc .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.tag.req{background:#ffe9e6;color:#c4321b}.tag.opt{background:var(--bg-soft);color:var(--ink-2)}
+.doc b{display:block;font-size:16px}.doc small{color:var(--ink-2);font-size:14px}
+
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{padding:18px 20px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--brand-2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--ink-2)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.map{border-radius:var(--radius);background:var(--bg-soft);border:1px solid var(--line);min-height:280px;display:grid;place-items:center;color:var(--ink-2);text-align:center;padding:20px}
+.info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:0}
+.info-row span{width:84px;flex-shrink:0;color:var(--ink-2);font-weight:600}
+
+.band{background:var(--brand);color:#fff;border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.band h2{margin:0;font-size:28px}
+.band p{opacity:.8}
+
+footer{background:#0a2a2b;color:#aab3c2;padding:44px 0 100px;font-size:14px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* apply */
+.apply-wrap{max-width:720px;margin:0 auto}
+.progress{display:flex;gap:6px;margin:8px 0 28px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress i.on{background:var(--brand-2)}
+.step-label{font-size:14px;color:var(--brand-2);font-weight:700}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+.field label .r{color:#d23b22;margin-left:2px}
+.field input[type=text],.field input[type=tel],.field input[type=date],.field input[type=email],.field select,.field textarea{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff}
+.field textarea{height:110px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-2)}
+.field .hint{font-size:13px;color:var(--ink-2);margin-top:6px}
+.field.err input,.field.err select{border-color:#d23b22}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.chips input:checked+span{border-color:var(--brand-2);background:#e6f1f3;color:var(--brand)}
+.upload{border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;background:#fff}
+.upload.done{border-style:solid;border-color:#2e9e5b;background:#f1fbf5}
+.upload .meta b{display:block;font-size:15px}
+.upload .meta small{color:var(--ink-2);font-size:13px;word-break:break-all}
+.upload input{display:none}
+.upload.err{border-color:#d23b22}
+.agree{background:var(--bg-soft);border-radius:12px;padding:16px;font-size:14px;color:var(--ink-2);margin-bottom:14px;max-height:140px;overflow:auto}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brand-2)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.actions .btn{flex:1}
+.review dl{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:15px}
+.review dt{color:var(--ink-2)}
+.done-box{text-align:center;padding:24px 0}
+.done-box .big{font-size:56px}
+pre.payload{background:#0a2a2b;color:#cfe3ff;border-radius:12px;padding:16px;font-size:12px;overflow:auto;max-height:260px;text-align:left;margin-top:18px}
+
+/* mobile sticky CTA */
+.sticky-cta{display:none;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:40;gap:10px}
+.sticky-cta .btn{flex:1}
+
+.page{display:none}.page.on{display:block}
+
+/* ====== 반응형 ====== */
+@media (max-width:960px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:32px}
+  .values{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .hero .wrap{padding-top:48px;padding-bottom:80px;grid-template-columns:1fr;gap:0}
+  .hero-logo{display:none}
+  .values{gap:12px}
+  .value{padding:20px 16px}
+  .value .hj{font-size:28px}
+  .quote{font-size:16px;padding:20px}
+  .hero h1{font-size:32px}
+  .hero p{font-size:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 12px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat b{font-size:24px}
+  section{padding:60px 0}
+  h2{font-size:26px}
+  .lead{font-size:16px}
+  .head{margin-bottom:28px}
+  .g2,.g3,.docs,.contact,.two{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr);gap:12px}
+  .g4 .card{padding:18px}
+  .steps{grid-template-columns:1fr}
+  .card{padding:22px}
+  .band{flex-direction:column;align-items:flex-start;padding:32px 24px}
+  .form-card{padding:22px 18px}
+  .review dl{grid-template-columns:100px 1fr}
+  .sticky-cta{display:flex}
+  .is-apply .sticky-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#/" class="logo"><span class="logo-mark" data-logo></span><span class="nm"><span data-c="name"></span><small data-c="nameEn"></small></span></a>
+    <nav class="menu">
+      <a href="#/" data-nav="/">홈</a>
+      <a href="#/#about">회사소개</a>
+      <a href="#/#benefits">근무·복지</a>
+      <a href="#/#process">채용안내</a>
+      <a href="#/#contact">오시는 길</a>
+    </nav>
+    <a href="#/apply" class="btn btn-accent btn-sm">입사 지원하기</a>
+    <button class="burger" aria-label="메뉴 열기" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="#/#about" onclick="toggleMenu()">회사소개</a>
+    <a href="#/#benefits" onclick="toggleMenu()">근무·복지</a>
+    <a href="#/#process" onclick="toggleMenu()">채용안내</a>
+    <a href="#/#docs" onclick="toggleMenu()">제출 서류</a>
+    <a href="#/#contact" onclick="toggleMenu()">오시는 길</a>
+    <a href="#/apply" onclick="toggleMenu()" style="color:var(--brand-2)">입사 지원하기 →</a>
+  </div>
+</header>
+
+<!-- ================= 홈 ================= -->
+<main class="page" id="page-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge" data-c="hero.badge"></span>
+        <div class="hanja" data-c="hero.hanja"></div>
+        <h1 data-c-html="hero.title"></h1>
+        <p data-c="hero.sub"></p>
+        <div class="cta">
+          <a href="#/apply" class="btn btn-accent">입사 지원하기</a>
+          <a href="#/#process" class="btn btn-ghost">채용 절차 보기</a>
+        </div>
+      </div>
+      <div class="hero-logo" id="heroLogo"></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">회사소개</div>
+        <h2 data-c="about.title"></h2>
+        <p class="lead" data-c="about.body"></p>
+        <ul class="checks" id="aboutPoints"></ul>
+      </div>
+      <div class="about-visual" id="aboutVisual"><div class="car">🚕</div><small>회사 사진으로 교체</small></div>
+    </div>
+  </section>
+
+  <section id="values" class="cream">
+    <div class="wrap">
+      <div class="head center">
+        <div class="eyebrow">브랜드 철학</div>
+        <h2 data-c="values.title"></h2>
+        <p class="lead" data-c="values.lead"></p>
+      </div>
+      <div class="values" id="valueList"></div>
+      <div class="quote" data-c-html="values.quote"></div>
+    </div>
+  </section>
+
+  <section id="benefits" class="soft">
+    <div class="wrap">
+      <div class="head center">
+        <div class="eyebrow">근무조건 · 복지</div>
+        <h2>기사님이 오래 일하는 회사</h2>
+        <p class="lead">근무 형태부터 정산 방식까지 투명하게 안내합니다.</p>
+      </div>
+      <div class="grid g3" id="workTypes" style="margin-bottom:20px"></div>
+      <div class="grid g4" id="benefitList"></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">채용안내</div>
+        <h2>지원부터 첫 운행까지</h2>
+        <p class="lead" data-c="recruit.qual"></p>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="docs" class="soft">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">제출 서류</div>
+        <h2>입사 서류 안내</h2>
+        <p class="lead">지원서 작성 시 사진이나 PDF로 바로 올릴 수 있습니다. 준비되지 않은 서류는 입사 전까지 제출하시면 됩니다.</p>
+      </div>
+      <div class="docs" id="docList"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="head center"><div class="eyebrow">자주 묻는 질문</div><h2>궁금한 점이 있으신가요?</h2></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="soft">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">오시는 길 · 문의</div><h2>언제든 편하게 연락주세요</h2></div>
+      <div class="contact">
+        <div class="card" id="contactInfo"></div>
+        <div class="map" id="mapBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div><h2>지금 바로 지원하세요</h2><p>휴대폰으로 5분이면 지원서 작성이 끝납니다.</p></div>
+        <a href="#/apply" class="btn btn-accent">입사 지원하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 입사지원 ================= -->
+<main class="page" id="page-apply">
+  <section style="padding-top:44px">
+    <div class="wrap apply-wrap">
+      <div class="eyebrow">입사 지원</div>
+      <h2 id="applyTitle"></h2>
+      <div class="step-label" id="stepLabel"></div>
+      <div class="progress" id="progress"></div>
+      <div class="form-card" id="formCard"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="logo"><span class="logo-mark" data-logo></span><span class="nm"><span data-c="name"></span><small data-c="nameEn"></small></span></div>
+        <div id="footerInfo"></div>
+      </div>
+      <div style="align-self:flex-end">© <span id="yr"></span> <span data-c="legalName"></span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost" id="callBtn">📞 전화 문의</a>
+  <a href="#/apply" class="btn btn-accent">입사 지원하기</a>
+</div>
+
+<script>
+/* =====================================================================
+   회사별 설정 (CONFIG)
+   다른 택시회사용으로 만들 때는 이 블록만 바꾸면 됩니다.
+   [ ] 표시는 실제 정보로 채워야 하는 자리입니다.
+   ===================================================================== */
+const COMPANIES = {
+  geumok: {
+    name: "금옥운수",
+    nameEn: "GOLD & JADE MOBILITY",
+    legalName: "금옥운수",
+    logoMark: "금옥",
+    logo: "assets/logo-emblem.png",      // 헤더·푸터 원형 로고
+    heroImage: "assets/logo-full.jpg",   // 첫 화면 오른쪽 로고 (데스크탑)
+    aboutImage: "assets/city.jpg",       // 회사소개 사진
+    theme: { brand:"#0f3d3e", brand2:"#1a5f7a", accent:"#d4af37", accentInk:"#1a1a1a" },
+    hero: {
+      badge: "기사님 상시 모집 중",
+      hanja: "金 枝 玉 葉",
+      title: "사람을 귀하게,<br><em>이동을 안전하게</em>",
+      sub: "1970년부터 대구 시민의 발이 되어 온 금옥운수는 승객 한 분 한 분을 금지옥엽처럼 모시는 택시회사입니다. 그 길을 함께 달릴 기사님을 찾습니다."
+    },
+    stats: [
+      { value:"1970년", label:"설립" },
+      { value:"50대", label:"운행 차량" },
+      { value:"56년", label:"대구와 함께한 시간" },
+      { value:"대구 서구", label:"본사" }
+    ],
+    about: {
+      title: "귀한 사람을 귀하게 모시는 도시 이동 서비스",
+      body: "금옥운수(金玉運輸)의 금(金)은 변하지 않는 가치와 신뢰를, 옥(玉)은 보호받아야 할 사람의 존엄을 뜻합니다. 저희는 운전자를 단순한 기사가 아닌, 사람을 안전하게 모시는 ‘이동 돌봄자’로 생각합니다.",
+      points: ["안전·정직·투명한 운행", "노약자·교통약자를 먼저 배려하는 서비스", "운전자 브랜드 매뉴얼 기반 입사 교육"]
+    },
+    values: {
+      title: "금(金) · 옥(玉) · 지(枝) · 엽(葉)",
+      lead: "이름에 담긴 네 가지 의미를 매일의 운행에서 지킵니다.",
+      items: [
+        { hj:"金", ko:"금", kw:"가치 · 신뢰 · 공공성", desc:"안전하고 정직하며 투명한 운행" },
+        { hj:"玉", ko:"옥", kw:"귀함 · 배려", desc:"승객 중심 서비스, 이동 약자 배려" },
+        { hj:"枝", ko:"지", kw:"연결 · 길 · 관계", desc:"가지처럼 도시 곳곳을 잇는 이동" },
+        { hj:"葉", ko:"엽", kw:"보호 · 회복", desc:"이동 약자 보호, 일상 회복 지원" }
+      ],
+      quote: "“속도보다 <em>안전</em>을, 이익보다 <em>신뢰</em>를 선택하겠습니다.”"
+    },
+    workTypes: [
+      { icon:"🌞", title:"주간 근무", desc:"[근무시간 입력, 예: 05:00 ~ 15:00]" },
+      { icon:"🌙", title:"야간 근무", desc:"[근무시간 입력, 예: 15:00 ~ 01:00]" },
+      { icon:"🔁", title:"교대 / 격일제", desc:"[교대 방식 입력, 예: 1일 2교대 또는 격일제]" }
+    ],
+    benefits: [
+      { icon:"💰", title:"[급여 방식]", desc:"[예: 월급제, 전액관리제]" },
+      { icon:"🛡️", title:"4대 보험", desc:"입사 즉시 가입" },
+      { icon:"🔧", title:"차량 정비 지원", desc:"오일·소모품 회사 관리" },
+      { icon:"🎓", title:"입사 교육", desc:"응대·안전 기준 교육 제공" }
+    ],
+    recruit: {
+      qual: "지원 자격: 1종 보통 이상 운전면허 소지자. 택시운전자격증이 없으셔도 취득 과정을 안내해 드립니다.",
+      steps: [
+        { title:"온라인 지원", desc:"지원서 작성과 서류 업로드" },
+        { title:"서류 확인", desc:"담당자가 1~2일 내 연락" },
+        { title:"면접", desc:"본사 방문 상담" },
+        { title:"입사 교육", desc:"응대 기준·안전 운행 교육" },
+        { title:"배차 · 첫 운행", desc:"동승 교육 후 운행 시작" }
+      ]
+    },
+    /* 제출 서류: required:true 는 지원 시 필수, false 는 입사 전까지 */
+    documents: [
+      { id:"license",   name:"운전면허증",              desc:"앞·뒷면 사진", required:true },
+      { id:"taxiCert",  name:"택시운전자격증",          desc:"없으면 취득 후 제출", required:false },
+      { id:"career",    name:"운전경력증명서",          desc:"정부24 또는 경찰서 발급", required:true },
+      { id:"aptitude",  name:"운전적성정밀검사 결과",    desc:"한국교통안전공단 발급", required:false },
+      { id:"resident",  name:"주민등록등본",            desc:"최근 3개월 이내", required:false },
+      { id:"bank",      name:"통장 사본",               desc:"급여 입금용", required:false },
+      { id:"health",    name:"건강검진 결과",           desc:"최근 1년 이내", required:false },
+      { id:"photo",     name:"증명사진",                desc:"자격증·사원증용", required:false }
+    ],
+    faq: [
+      { q:"택시 경험이 없어도 지원할 수 있나요?", a:"네. 처음 시작하시는 분도 자격증 취득 과정과 동승 교육을 지원해 드립니다." },
+      { q:"입사하면 어떤 교육을 받나요?", a:"금옥운수 운전자 매뉴얼에 따라 복장·언어·태도, 탑승부터 하차까지의 승객 응대, 안전 운행 원칙, 교통약자 응대 방법을 교육합니다." },
+      { q:"서류가 아직 다 준비되지 않았어요.", a:"필수 서류만 먼저 올리시고, 나머지는 입사 전까지 제출하시면 됩니다." },
+      { q:"급여는 어떻게 정산되나요?", a:"[정산 방식과 지급일을 입력하세요]" },
+      { q:"지원 후 연락은 언제 오나요?", a:"보통 영업일 기준 1~2일 안에 담당자가 전화드립니다." }
+    ],
+    contact: {
+      phone: "053-551-6001",
+      address: "대구광역시 서구 북비산로 109, 2층",
+      hours: "[상담시간 입력, 예: 평일 09:00 ~ 18:00]",
+      email: ""
+    },
+    footer: "금옥운수 · 대표 [대표자명] · 사업자등록번호 [000-00-00000]",
+    applyOptions: {
+      workTypes: ["주간", "야간", "교대 / 격일제", "상관없음"],
+      licenseTypes: ["1종 대형", "1종 보통", "2종 보통"]
+    }
+  },
+
+  /* 템플릿 확인용 예시 회사: 주소 뒤에 ?c=sample 을 붙이면 보입니다 */
+  sample: {
+    name: "한빛운수", nameEn: "HANBIT TAXI", legalName: "한빛운수(주) 예시", logoMark: "한빛",
+    theme: { brand:"#123d2c", brand2:"#1f6b4c", accent:"#ffd23f", accentInk:"#1a1a1a" },
+    hero: { badge:"신입 기사 모집", title:"새로운 시작을<br><em>한빛운수</em>와 함께", sub:"예시 회사입니다. 설정값만 바꾸면 이렇게 다른 회사 사이트가 됩니다." },
+    stats: [{value:"80대",label:"운행 차량"},{value:"150명",label:"기사님"},{value:"1995년",label:"설립"},{value:"72%",label:"1년 이상 근속"}],
+    about: { title:"예시 회사 소개", body:"예시 문구입니다.", points:["예시 항목 1","예시 항목 2"] },
+    workTypes: [{icon:"🌞",title:"주간",desc:"06:00~16:00"},{icon:"🌙",title:"야간",desc:"16:00~02:00"},{icon:"🔁",title:"격일제",desc:"24시간 격일"}],
+    benefits: [{icon:"💰",title:"전액관리제",desc:"예시"},{icon:"🛡️",title:"4대 보험",desc:"예시"},{icon:"🏠",title:"기숙사",desc:"예시"},{icon:"🍚",title:"식대 지원",desc:"예시"}],
+    recruit: { qual:"예시 지원 자격 문구", steps:[{title:"지원",desc:"예시"},{title:"면접",desc:"예시"},{title:"교육",desc:"예시"},{title:"배차",desc:"예시"},{title:"운행",desc:"예시"}] },
+    documents: [{id:"license",name:"운전면허증",desc:"",required:true},{id:"taxiCert",name:"택시운전자격증",desc:"",required:true},{id:"bank",name:"통장 사본",desc:"",required:false}],
+    faq: [{q:"예시 질문",a:"예시 답변"}],
+    contact: { phone:"02-000-0000", address:"예시 주소", hours:"평일 09:00~18:00", email:"" },
+    footer: "예시 회사",
+    applyOptions: { workTypes:["주간","야간","격일제"], licenseTypes:["1종 대형","1종 보통"] }
+  }
+};
+
+const key = new URLSearchParams(location.search).get("c") || "geumok";
+const C = COMPANIES[key] || COMPANIES.geumok;
+
+/* ===== TOSS 연동 지점 =====
+   지금은 미리보기라 화면에만 보여 줍니다.
+   연동할 때 이 함수 안에서 TOSS API로 전송하면 됩니다. */
+async function submitApplication(payload, files){
+  // 예: const fd = new FormData(); fd.append("data", JSON.stringify(payload));
+  //     Object.entries(files).forEach(([k,f]) => fd.append(k, f));
+  //     await fetch("/api/applications", { method:"POST", body: fd });  // 서버에서 TOSS API 호출
+  await new Promise(r => setTimeout(r, 600));
+  return { ok:true, id: "APP-" + Date.now().toString(36).toUpperCase() };
+}
+
+/* ====================== 렌더링 ====================== */
+const $ = s => document.querySelector(s);
+const get = (o,p) => p.split(".").reduce((a,k)=>a&&a[k],o);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function applyTheme(){
+  const r = document.documentElement.style, t = C.theme;
+  r.setProperty("--brand",t.brand); r.setProperty("--brand-2",t.brand2);
+  r.setProperty("--accent",t.accent); r.setProperty("--accent-ink",t.accentInk);
+  document.title = C.name + " | 회사소개 · 기사 채용";
+}
+function renderStatic(){
+  document.querySelectorAll("[data-c]").forEach(el => el.textContent = get(C, el.dataset.c) ?? "");
+  document.querySelectorAll("[data-c-html]").forEach(el => el.innerHTML = get(C, el.dataset.cHtml) ?? "");
+  document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = C.logo ? `<img src="${C.logo}" alt="${esc(C.name)} 로고">` : esc(C.logoMark));
+  $("#heroLogo").innerHTML = C.heroImage ? `<img src="${C.heroImage}" alt="${esc(C.name)} 로고">` : "";
+  $("#heroLogo").style.display = C.heroImage ? "" : "none";
+  if (C.aboutImage) $("#aboutVisual").innerHTML = `<img src="${C.aboutImage}" alt="">`;
+  if (C.values){
+    $("#valueList").innerHTML = C.values.items.map(v=>`<div class="value"><div class="hj">${esc(v.hj)}<small>${esc(v.ko)}</small></div><div class="kw">${esc(v.kw)}</div><p>${esc(v.desc)}</p></div>`).join("");
+  } else $("#values").style.display = "none";
+  $("#stats").innerHTML = C.stats.map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+  $("#aboutPoints").innerHTML = C.about.points.map(p=>`<li>${esc(p)}</li>`).join("");
+  const card = x => `<div class="card"><div class="ic">${x.icon}</div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div>`;
+  $("#workTypes").innerHTML = C.workTypes.map(card).join("");
+  $("#benefitList").innerHTML = C.benefits.map(card).join("");
+  $("#steps").innerHTML = C.recruit.steps.map(s=>`<div class="step"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("");
+  $("#docList").innerHTML = C.documents.map(d=>`<div class="doc"><span class="tag ${d.required?'req':'opt'}">${d.required?'필수':'입사 전'}</span><div><b>${esc(d.name)}</b><small>${esc(d.desc)}</small></div></div>`).join("");
+  $("#faqList").innerHTML = C.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  const ct = C.contact;
+  $("#contactInfo").innerHTML = [
+    ["전화", `<a href="tel:${esc(ct.phone)}" style="color:var(--brand-2);font-weight:700">${esc(ct.phone)}</a>`],
+    ["주소", esc(ct.address)], ["상담시간", esc(ct.hours)], ct.email ? ["이메일", esc(ct.email)] : null
+  ].filter(Boolean).map(([k,v])=>`<div class="info-row"><span>${k}</span><div>${v}</div></div>`).join("");
+  const q = encodeURIComponent(ct.address);
+  $("#mapBox").innerHTML = `<div>🗺️<br><b>${esc(ct.address)}</b><br><small>지도 퍼가기 코드로 교체 가능</small><div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+    <a class="btn btn-sm btn-brand" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${q}">카카오맵</a>
+    <a class="btn btn-sm btn-ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버지도</a></div></div>`;
+  $("#footerInfo").innerHTML = `${esc(C.footer)}<br>${esc(ct.address)} · ${esc(ct.phone)}`;
+  $("#callBtn").href = "tel:" + ct.phone;
+  $("#yr").textContent = new Date().getFullYear();
+  $("#applyTitle").textContent = C.name + " 기사 지원서";
+}
+function toggleMenu(){ $("#mm").classList.toggle("open"); }
+
+/* ====================== 라우팅 ====================== */
+function route(){
+  const h = location.hash || "#/";
+  const isApply = h.startsWith("#/apply");
+  $("#page-home").classList.toggle("on", !isApply);
+  $("#page-apply").classList.toggle("on", isApply);
+  document.body.classList.toggle("is-apply", isApply);
+  if (isApply){ window.scrollTo(0,0); renderStep(); return; }
+  const anchor = h.split("#")[2];
+  if (anchor){ const el = document.getElementById(anchor); if (el) setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),10); }
+  else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ====================== 지원서 (4단계) ====================== */
+const STEPS = ["기본 정보", "경력 · 희망 조건", "서류 업로드", "확인 · 제출"];
+let step = 0, sent = null;
+const form = { name:"", phone:"", birth:"", address:"", license:"", taxiCert:"", years:"", workType:"", startDate:"", memo:"", agree:false };
+const files = {};
+
+function field(id,label,type,req,extra=""){
+  return `<div class="field" id="f-${id}"><label>${label}${req?'<span class="r">*</span>':''}</label>
+    <input type="${type}" id="${id}" value="${esc(form[id])}" ${extra} oninput="form['${id}']=this.value;this.parentNode.classList.remove('err')"></div>`;
+}
+function chips(id,label,opts,req){
+  return `<div class="field" id="f-${id}"><label>${label}${req?'<span class="r">*</span>':''}</label><div class="chips">${
+    opts.map(o=>`<label><input type="radio" name="${id}" value="${esc(o)}" ${form[id]===o?'checked':''} onchange="form['${id}']=this.value;document.getElementById('f-${id}').classList.remove('err')"><span>${esc(o)}</span></label>`).join("")
+  }</div></div>`;
+}
+function renderStep(){
+  $("#progress").innerHTML = STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join("");
+  $("#stepLabel").textContent = sent ? "제출 완료" : `${step+1} / ${STEPS.length}  ${STEPS[step]}`;
+  const card = $("#formCard");
+  if (sent){
+    card.innerHTML = `<div class="done-box"><div class="big">✅</div><h2 style="font-size:24px">지원이 완료되었습니다</h2>
+      <p class="lead" style="margin:0 auto">접수번호 <b>${sent.id}</b><br>담당자가 1~2일 안에 ${esc(form.phone)}(으)로 연락드립니다.</p>
+      <pre class="payload">${esc(JSON.stringify(buildPayload(),null,2))}</pre>
+      <p class="hint" style="font-size:13px;color:var(--ink-2);margin-top:8px">↑ 미리보기용: TOSS로 전송될 데이터 형태</p>
+      <a href="#/" class="btn btn-brand" style="margin-top:20px">홈으로</a></div>`;
+    return;
+  }
+  let h = "";
+  if (step===0){
+    h = field("name","이름","text",true,'autocomplete="name"')
+      + field("phone","휴대폰 번호","tel",true,'inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"')
+      + `<div class="two">${field("birth","생년월일","date",true)}${field("address","거주 지역","text",false,'placeholder="예: 대구 서구"')}</div>`;
+  } else if (step===1){
+    h = chips("license","운전면허 종류",C.applyOptions.licenseTypes,true)
+      + chips("taxiCert","택시운전자격증",["보유","미보유 (취득 예정)"],true)
+      + `<div class="two"><div class="field"><label>운전 경력</label><select id="years" onchange="form.years=this.value">
+          ${["","1년 미만","1~3년","3~5년","5~10년","10년 이상"].map(o=>`<option ${form.years===o?'selected':''} value="${o}">${o||'선택하세요'}</option>`).join("")}
+        </select></div>${field("startDate","입사 가능일","date",false)}</div>`
+      + chips("workType","희망 근무 형태",C.applyOptions.workTypes,true)
+      + `<div class="field"><label>하고 싶은 말</label><textarea id="memo" oninput="form.memo=this.value" placeholder="경력, 문의사항 등 자유롭게 적어주세요">${esc(form.memo)}</textarea></div>`;
+  } else if (step===2){
+    h = `<p class="hint" style="color:var(--ink-2);margin-bottom:16px">휴대폰으로 서류를 찍어서 올리셔도 됩니다. <b>필수</b> 서류만 먼저 올리고 나머지는 입사 전까지 내셔도 됩니다.</p>`
+      + C.documents.map(d=>{
+        const f = files[d.id];
+        return `<label class="upload ${f?'done':''}" id="u-${d.id}">
+          <div class="meta"><b>${esc(d.name)} ${d.required?'<span class="tag req" style="font-size:11px">필수</span>':''}</b>
+          <small>${f ? '📎 '+esc(f.name) : esc(d.desc || 'JPG, PNG, PDF')}</small></div>
+          <span class="btn btn-sm ${f?'btn-ghost':'btn-brand'}">${f?'변경':'올리기'}</span>
+          <input type="file" accept="image/*,application/pdf" onchange="pickFile('${d.id}',this)"></label>`;
+      }).join("");
+  } else {
+    const docs = C.documents.map(d=>`${d.name}: ${files[d.id]?'✅ 제출':'⏳ 입사 전 제출'}`).join("<br>");
+    h = `<div class="review"><dl>
+        <dt>이름</dt><dd>${esc(form.name)}</dd><dt>연락처</dt><dd>${esc(form.phone)}</dd>
+        <dt>생년월일</dt><dd>${esc(form.birth)}</dd><dt>거주 지역</dt><dd>${esc(form.address)||'-'}</dd>
+        <dt>면허</dt><dd>${esc(form.license)}</dd><dt>택시자격증</dt><dd>${esc(form.taxiCert)}</dd>
+        <dt>경력</dt><dd>${esc(form.years)||'-'}</dd><dt>희망 근무</dt><dd>${esc(form.workType)}</dd>
+        <dt>입사 가능일</dt><dd>${esc(form.startDate)||'-'}</dd><dt>서류</dt><dd>${docs}</dd>
+      </dl></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <div class="agree">[개인정보 수집·이용 동의] 수집 항목: 이름, 연락처, 생년월일, 거주지역, 운전 경력, 제출 서류. 이용 목적: 채용 심사 및 입사 절차 진행. 보유 기간: 채용 종료 후 [기간 입력]. 동의를 거부할 수 있으나, 거부 시 지원이 제한됩니다.</div>
+      <label class="check" id="f-agree"><input type="checkbox" ${form.agree?'checked':''} onchange="form.agree=this.checked"> 개인정보 수집·이용에 동의합니다 (필수)</label>`;
+  }
+  h += `<div class="actions">${step>0?'<button class="btn btn-ghost" onclick="go(-1)">이전</button>':''}
+        <button class="btn btn-accent" id="nextBtn" onclick="go(1)">${step===STEPS.length-1?'지원서 제출':'다음'}</button></div>`;
+  card.innerHTML = h;
+}
+function pickFile(id,input){ if(input.files[0]){ files[id]=input.files[0]; renderStep(); } }
+function validate(){
+  const need = step===0 ? ["name","phone","birth"] : step===1 ? ["license","taxiCert","workType"] : [];
+  let bad = need.filter(k=>!form[k]);
+  if (step===0 && form.phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(form.phone.trim())) bad.push("phone");
+  bad.forEach(k=>document.getElementById("f-"+k)?.classList.add("err"));
+  if (step===2){ const miss = C.documents.filter(d=>d.required && !files[d.id]); miss.forEach(d=>$("#u-"+d.id).classList.add("err")); if(miss.length){ alertMsg("필수 서류를 올려주세요: "+miss.map(d=>d.name).join(", ")); return false; } }
+  if (step===3 && !form.agree){ alertMsg("개인정보 수집·이용에 동의해주세요."); return false; }
+  if (bad.length){ alertMsg("필수 항목을 확인해주세요."); return false; }
+  return true;
+}
+function alertMsg(m){
+  let t = $("#toast"); if(!t){ t=document.createElement("div"); t.id="toast";
+    t.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14181f;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:99;max-width:90vw;text-align:center"; document.body.appendChild(t); }
+  t.textContent=m; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2600);
+}
+function buildPayload(){
+  return { company:key, submittedAt:new Date().toISOString(), applicant:{...form, agree:undefined},
+    documents: C.documents.map(d=>({ type:d.id, name:d.name, required:d.required, file: files[d.id]?.name || null })) };
+}
+async function go(d){
+  if (d>0 && !validate()) return;
+  if (d>0 && step===STEPS.length-1){
+    const b=$("#nextBtn"); b.disabled=true; b.textContent="제출 중…";
+    sent = await submitApplication(buildPayload(), files); renderStep(); window.scrollTo(0,0); return;
+  }
+  step = Math.max(0, Math.min(STEPS.length-1, step+d)); renderStep(); window.scrollTo(0,0);
+}
+
+applyTheme(); renderStatic(); route();
+</script>
+</body>
+</html>
