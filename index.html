@@ -655,7 +655,7 @@ window.addEventListener("hashchange", route);
 /* ====================== 지원서 (4단계) ====================== */
 const STEPS = ["기본 정보", "경력 · 희망 조건", "서류 업로드", "확인 · 제출"];
 let step = 0, sent = null;
-const applicant = { name:"", phone:"", birth:"", address:"", license:"", years:"", workType:"", carType:"", startDate:"", memo:"", agree:false };
+const applicant = { name:"", phone:"", birth:"", address:"", license:[], years:"", workType:[], carType:[], startDate:"", memo:"", agree:false };
 const files = {};
 
 function fmtPhone(v){
@@ -668,6 +668,20 @@ function fmtPhone(v){
 function field(id,label,type,req,extra=""){
   return `<div class="field" id="f-${id}"><label>${label}${req?'<span class="r">*</span>':''}</label>
     <input type="${type}" id="${id}" value="${esc(applicant[id])}" ${extra} oninput="${id==='phone'?'this.value=fmtPhone(this.value);':''}applicant['${id}']=this.value;this.parentNode.classList.remove('err')"></div>`;
+}
+/* 복수 선택 칩: "상관없음"을 고르면 다른 선택은 풀리고, 다른 걸 고르면 "상관없음"이 풀립니다 */
+const ANY = "상관없음";
+function multiChips(id,label,opts,req){
+  return `<div class="field" id="f-${id}"><label>${label}${req?'<span class="r">*</span>':''} <small style="font-weight:500;color:var(--ink-2)">(여러 개 선택 가능)</small></label><div class="chips">${
+    opts.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${applicant[id].includes(o)?'checked':''} onchange="toggleMulti('${id}',this)"><span>${esc(o)}</span></label>`).join("")
+  }</div></div>`;
+}
+function toggleMulti(id,el){
+  let v = applicant[id].filter(x=>x!==el.value);
+  if (el.checked){ v = el.value===ANY ? [ANY] : v.filter(x=>x!==ANY).concat(el.value); }
+  applicant[id] = v;
+  document.querySelectorAll(`#f-${id} input`).forEach(i=>i.checked = v.includes(i.value));
+  document.getElementById('f-'+id).classList.remove('err');
 }
 function chips(id,label,opts,req){
   return `<div class="field" id="f-${id}"><label>${label}${req?'<span class="r">*</span>':''}</label><div class="chips">${
@@ -702,12 +716,12 @@ function renderStep(){
       + field("phone","휴대폰 번호","tel",true,'inputmode="numeric" placeholder="숫자만 입력" autocomplete="tel" maxlength="13"')
       + `<div class="two">${field("birth","생년월일","date",true)}${field("address","거주 지역","text",false,'placeholder="예: 대구 서구"')}</div>`;
   } else if (step===1){
-    h = chips("license","운전면허 종류",C.applyOptions.licenseTypes,true)
+    h = multiChips("license","운전면허 종류",C.applyOptions.licenseTypes,true)
       + `<div class="two"><div class="field" id="f-years"><label>운전 경력<span class="r">*</span></label><select id="years" onchange="applicant.years=this.value;this.parentNode.classList.remove('err')">
           ${["","1년 미만","1~3년","3~5년","5~10년","10년 이상"].map(o=>`<option ${applicant.years===o?'selected':''} value="${o}">${o||'선택하세요'}</option>`).join("")}
         </select></div>${field("startDate","입사 가능일","date",true)}</div>`
-      + chips("workType","희망 근무 형태",C.applyOptions.workTypes,true)
-      + chips("carType","희망 차종",C.applyOptions.carTypes,true)
+      + multiChips("workType","희망 근무 형태",C.applyOptions.workTypes,true)
+      + multiChips("carType","희망 차종",C.applyOptions.carTypes,true)
       + `<div class="field"><label>하고 싶은 말</label><textarea id="memo" oninput="applicant.memo=this.value" placeholder="경력, 문의사항 등 자유롭게 적어주세요">${esc(applicant.memo)}</textarea></div>`;
   } else if (step===2){
     h = `<p class="hint" style="color:var(--ink-2);margin-bottom:16px">휴대폰으로 서류를 찍어서 올리셔도 됩니다. <b>필수</b> 서류만 먼저 올리고 나머지는 입사 전까지 내셔도 됩니다.</p>`
@@ -724,8 +738,8 @@ function renderStep(){
     h = `<div class="review"><dl>
         <dt>본인 사진</dt><dd>${files.selfPhoto?`<img src="${photoURL}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px">`:'-'}</dd><dt>이름</dt><dd>${esc(applicant.name)}</dd><dt>연락처</dt><dd>${esc(applicant.phone)}</dd>
         <dt>생년월일</dt><dd>${esc(applicant.birth)}</dd><dt>거주 지역</dt><dd>${esc(applicant.address)||'-'}</dd>
-        <dt>면허</dt><dd>${esc(applicant.license)}</dd>
-        <dt>경력</dt><dd>${esc(applicant.years)||'-'}</dd><dt>희망 근무</dt><dd>${esc(applicant.workType)}</dd><dt>희망 차종</dt><dd>${esc(applicant.carType)}</dd>
+        <dt>면허</dt><dd>${esc(applicant.license.join(', '))}</dd>
+        <dt>경력</dt><dd>${esc(applicant.years)||'-'}</dd><dt>희망 근무</dt><dd>${esc(applicant.workType.join(', '))}</dd><dt>희망 차종</dt><dd>${esc(applicant.carType.join(', '))}</dd>
         <dt>입사 가능일</dt><dd>${esc(applicant.startDate)||'-'}</dd><dt>서류</dt><dd>${docs}</dd>
       </dl></div>
       <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
@@ -746,7 +760,7 @@ function pickPhoto(input){
 function pickFile(id,input){ if(input.files[0]){ files[id]=input.files[0]; renderStep(); } }
 function validate(){
   const need = step===0 ? ["name","phone","birth"] : step===1 ? ["license","years","startDate","workType","carType"] : [];
-  let bad = need.filter(k=>!applicant[k]);
+  let bad = need.filter(k=>Array.isArray(applicant[k]) ? !applicant[k].length : !applicant[k]);
   if (step===0 && applicant.phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(applicant.phone.trim())) bad.push("phone");
   bad.forEach(k=>document.getElementById("f-"+k)?.classList.add("err"));
   if (step===2){ const miss = C.documents.filter(d=>isRequired(d) && !files[d.id]); miss.forEach(d=>$("#u-"+d.id).classList.add("err")); if(miss.length){ alertMsg("필수 서류를 올려주세요: "+miss.map(d=>d.name).join(", ")); return false; } }
