@@ -720,7 +720,7 @@ function renderStep(){
     h = multiChips("license","운전면허 종류",C.applyOptions.licenseTypes,true)
       + `<div class="two"><div class="field" id="f-years"><label>운전 경력<span class="r">*</span></label><select id="years" onchange="applicant.years=this.value;this.parentNode.classList.remove('err')">
           ${["","1년 미만","1~3년","3~5년","5~10년","10년 이상"].map(o=>`<option ${applicant.years===o?'selected':''} value="${o}">${o||'선택하세요'}</option>`).join("")}
-        </select></div>${field("startDate","입사 가능일","date",true)}</div>`
+        </select></div>${field("startDate","입사 가능일","date",true,`min="${tomorrow()}"`)}</div>`
       + multiChips("workType","희망 근무 형태",C.applyOptions.workTypes,true)
       + multiChips("carType","희망 차종",C.applyOptions.carTypes,true)
       + `<div class="field"><label>하고 싶은 말</label><textarea id="memo" oninput="applicant.memo=this.value" placeholder="경력, 문의사항 등 자유롭게 적어주세요">${esc(applicant.memo)}</textarea></div>`;
@@ -758,11 +758,20 @@ function pickPhoto(input){
   if (photoURL) URL.revokeObjectURL(photoURL);
   files.selfPhoto = f; photoURL = URL.createObjectURL(f); renderStep();
 }
+/* 입사 가능일은 지원 당일 이후(내일부터)만 가능 — 지원자 기기의 날짜 기준 */
+function tomorrow(){
+  const d = new Date(); d.setDate(d.getDate()+1);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
 function pickFile(id,input){ if(input.files[0]){ files[id]=input.files[0]; renderStep(); } }
 function validate(){
   const need = step===0 ? ["name","phone","birth"] : step===1 ? ["license","years","startDate","workType","carType"] : [];
   let bad = need.filter(k=>Array.isArray(applicant[k]) ? !applicant[k].length : !applicant[k]);
   if (step===0 && applicant.phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(applicant.phone.trim())) bad.push("phone");
+  if (step===1 && applicant.startDate && applicant.startDate < tomorrow()){
+    document.getElementById("f-startDate").classList.add("err");
+    alertMsg("입사 가능일은 내일 이후 날짜로 선택해주세요."); return false;
+  }
   bad.forEach(k=>document.getElementById("f-"+k)?.classList.add("err"));
   if (step===2){ const miss = C.documents.filter(d=>isRequired(d) && !files[d.id]); miss.forEach(d=>$("#u-"+d.id).classList.add("err")); if(miss.length){ alertMsg("필수 서류를 올려주세요: "+miss.map(d=>d.name).join(", ")); return false; } }
   if (step===3 && !applicant.agree){ alertMsg("개인정보 수집·이용에 동의해주세요."); return false; }
